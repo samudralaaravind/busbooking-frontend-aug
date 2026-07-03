@@ -28,10 +28,18 @@ const Otp = () => {
     if (isVerifing && res.status === 200) {
       const expires = new Date(new Date().getTime() + 10 * 60 * 1000);
       cookie.set("email", payLoad.email, { expires });
-      navigate("/signup");
+      navigate("/Signup");
     }
     if (res.status === 200 && !isVerifing) {
+      const data = await res.json();
+      if (data.otp) {
+        console.log("Dev OTP:", data.otp);
+        alert(`Your OTP is: ${data.otp}`);
+      }
       setIsVerifing(true);
+    } else if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      alert(data.message || "Something went wrong. Please try again.");
     }
   };
 

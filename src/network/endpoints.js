@@ -1,5 +1,5 @@
-// const baseUrl = "http://localhost:8080";
-const baseUrl = "https://travelbybus.onrender.com";
+const baseUrl = "http://localhost:8081";
+// const baseUrl = "https://travelbybus.onrender.com";
 
 const Endpoints = {
   searchCities: `${baseUrl}/city/cities`,

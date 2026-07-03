@@ -13,7 +13,6 @@ import {
   updateSourceCityId,
   updateDestinationCityId,
 } from "./slice";
-import { useNavigate } from "react-router-dom";
 
 dayjs.extend(customParseFormat);
 
@@ -54,6 +53,8 @@ const SearchBarMobile = ({ handleNavigate }) => {
   const handleCitySwap = () => {
     const swappedSource = search.destination;
     const swappedDestination = search.source;
+    const swappedSourceId = suggestions.search.destinationCityId;
+    const swappedDestinationId = suggestions.search.sourceCityId;
 
     setSearch({
       source: swappedSource,
@@ -62,6 +63,8 @@ const SearchBarMobile = ({ handleNavigate }) => {
 
     dispatch(addSourceCity(swappedSource));
     dispatch(addDestinationCity(swappedDestination));
+    dispatch(updateSourceCityId(swappedSourceId));
+    dispatch(updateDestinationCityId(swappedDestinationId));
   };
 
   const onCityClick = (identifier, city, cityId) => {
@@ -98,14 +101,23 @@ const SearchBarMobile = ({ handleNavigate }) => {
     return `${day}/${month}/${year}`;
   }
 
+  const resolveCityId = (cityName, fallbackId) => {
+    const city = suggestions.search.cities.find(
+      (c) => c.name?.toLowerCase() === cityName?.toLowerCase()
+    );
+    return city?.cityId || fallbackId;
+  };
+
   const handleSearchSubmit = (e) => {
     e.preventDefault();
+    const source = suggestions.search.sourceCity;
+    const destination = suggestions.search.destinationCity;
     handleNavigate({
-      source: suggestions.search.sourceCity,
-      sourceId: suggestions.search.sourceCityId,
-      destination: suggestions.search.destinationCity,
-      destinationId: suggestions.search.destinationCityId,
-      selectedDate: new Date(today).getTime(),
+      source,
+      sourceId: resolveCityId(source, suggestions.search.sourceCityId),
+      destination,
+      destinationId: resolveCityId(destination, suggestions.search.destinationCityId),
+      selectedDate: suggestions.search.date || today.unix(),
     });
 
     // if (search.source && search.destination && today) {

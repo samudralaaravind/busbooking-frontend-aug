@@ -10,17 +10,25 @@ import Spinner from "../../utlis/Spiner";
 import { clearSelectedSeat } from "./redux/slice";
 
 const TripsScreen = () => {
-  const { sourceCityId, destinationCityId, travelDate } = useParams();
+  const { source, destination, sourceCityId, destinationCityId, travelDate } = useParams();
   const allTrips = useSelector(allTripsSelector);
   const dispatch = useDispatch();
   const apiStatus = useSelector(tripsStatusSelector);
 
   useEffect(() => {
-    dispatch(fetchTripsList({ sourceCityId, destinationCityId, travelDate }));
+    dispatch(
+      fetchTripsList({
+        sourceCityId,
+        destinationCityId,
+        travelDate,
+        sourceCityName: source,
+        destinationCityName: destination,
+      })
+    );
     return () => {
       dispatch(clearSelectedSeat());
     };
-  }, []);
+  }, [dispatch, source, destination, sourceCityId, destinationCityId, travelDate]);
 
   if (apiStatus === "init" || apiStatus === "pending") {
     return <Spinner />;

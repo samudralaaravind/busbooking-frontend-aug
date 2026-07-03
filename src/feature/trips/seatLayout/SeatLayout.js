@@ -98,11 +98,10 @@ const SeatLayout = ({ trip }) => {
   );
 };
 
-//for fetching data from backend
 const useGetSeatData = (tripId) => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, seterror] = useState("");
-  const [seatData, setSeatData] = useState({});
+  const [seatData, setSeatData] = useState(SEAT_DATA);
   useEffect(() => {
     const getSeatData = async () => {
       setIsLoading(true);
@@ -121,7 +120,6 @@ const useGetSeatData = (tripId) => {
       }
     };
     getSeatData();
-    // getSeatData();
   }, [tripId]);
   return [isLoading, error, seatData];
 };
